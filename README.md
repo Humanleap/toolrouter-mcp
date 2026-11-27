@@ -1,8 +1,8 @@
 # ToolRouter — the OpenRouter for tools
 
-**The OpenRouter for tools. One MCP connection gives any AI agent 250+ hosted tools, pay per call.**
+**The OpenRouter for tools. One MCP connection gives any AI agent 430 hosted tools, pay per call.**
 
-ToolRouter is the OpenRouter for tools. Connect once over MCP and your agent can discover and call 250+ hosted specialist tools: web search, scraping, image and video generation, SEO, finance, property, compliance and more. Free tools work immediately; paid tools are pay per call. Everything runs on the hosted gateway; nothing executes locally.
+ToolRouter is the OpenRouter for tools. Connect once over MCP and your agent can discover and call 430 hosted specialist tools: web search, scraping, image and video generation, SEO, finance, property, compliance and more. Free tools work immediately; paid tools are pay per call. Everything runs on the hosted gateway; nothing executes locally.
 
 **The compact routing surface costs an agent about 9,000 tokens of context for the whole catalog, versus roughly 257,000 tokens if every skill were loaded as its own tool** (measured 2026-09-03; method and raw data at <https://toolrouter.com/blog/mcp-tool-schema-token-cost>).
 
