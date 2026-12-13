@@ -1,0 +1,52 @@
+{
+  "publisher": "demo",
+  "listing": {
+    "tool": "demo-releases",
+    "role": "maker",
+    "kind": "endpoint",
+    "display_name": "Package releases",
+    "description": "Look up the version currently tagged latest for a public npm package. Package names are sent to npm.",
+    "categories": ["development"],
+    "handles": "none"
+  },
+  "skills": [
+    {
+      "name": "latest_version",
+      "display_name": "Latest npm version",
+      "description": "Read the latest tag of a public npm package without installing it. Sends the package name to the npm registry.",
+      "request": { "method": "POST", "url": "https://example.com/latest_version" },
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Public package name, optionally scoped. Never supply a private package name.",
+            "pattern": "^(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$",
+            "maxLength": 214
+          }
+        },
+        "required": ["name"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string", "minLength": 1 },
+          "source": { "type": "string" }
+        },
+        "required": ["name", "version", "source"],
+        "additionalProperties": false
+      },
+      "price": { "usd": 0.001 },
+      "estimated_seconds": 2,
+      "probe_safe": true,
+      "examples": [
+        { "input": { "name": "toolrouter-mcp" } },
+        { "input": { "name": "@modelcontextprotocol/sdk" } },
+        { "input": { "name": "zod" } },
+        { "input": { "name": "not a package" }, "expect": "refused" }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,40 @@
-# ToolRouter — the OpenRouter for tools
+# ToolRouter
 
-**The OpenRouter for tools. One MCP connection gives any AI agent 430 hosted tools, pay per call.**
+**Build one tool. Run it from an agent, a terminal or an HTTP client.**
 
-ToolRouter is the OpenRouter for tools. Connect once over MCP and your agent can discover and call 430 hosted specialist tools: web search, scraping, image and video generation, SEO, finance, property, compliance and more. Free tools work immediately; paid tools are pay per call. Everything runs on the hosted gateway; nothing executes locally.
+[![Provider kit tests](https://github.com/Humanleap/toolrouter-mcp/actions/workflows/provider-kit.yml/badge.svg)](https://github.com/Humanleap/toolrouter-mcp/actions/workflows/provider-kit.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**The compact routing surface costs an agent about 9,000 tokens of context for the whole catalog, versus roughly 257,000 tokens if every skill were loaded as its own tool** (measured 2026-09-03; method and raw data at <https://toolrouter.com/blog/mcp-tool-schema-token-cost>).
+This MIT repository has two entry points. The [provider kit](provider-kit) runs your own tools on your machine. The [MCP client](#connect-to-the-hosted-catalog) connects agents to the [hosted ToolRouter catalog](https://toolrouter.com/tools). Hosted discovery, billing and payouts are separate services.
 
-## Connect in one line
+## Build a tool
+
+Try a meeting-time converter offline with Node 22 or newer. No account or API key required.
+
+```sh
+git clone https://github.com/Humanleap/toolrouter-mcp.git
+cd toolrouter-mcp/provider-kit
+npm ci --ignore-scripts
+npm run demo
+```
+
+```json
+{"date":"2026-07-01","time":"17:00:00","zone":"Europe/London"}
+```
+
+Connect the same example to Codex from that directory.
+
+```sh
+codex mcp add meeting-clock -- node "$PWD/src/cli.js" mcp "$PWD/examples/clock"
+```
+
+Ask **“Use meeting-clock to convert 16:00 UTC on 1 July 2026 to London and Tokyo time. Flag any date change.”** London should show 17:00 on 1 July and Tokyo 01:00 on 2 July.
+
+To work with live data, try the [npm release lookup](provider-kit/examples/npm). To add your own tool, [start from the example](provider-kit/README.md#create-a-provider), then [contribute](CONTRIBUTING.md) or [publish on ToolRouter](https://toolrouter.com/publish). You can keep running it independently.
+
+## Connect to the hosted catalog
+
+[ToolRouter](https://toolrouter.com) lets an agent discover and call tools through one MCP connection. Check [availability and prices](https://toolrouter.com/tools) before making calls. The commands below use the hosted service.
 
 Hosted endpoint: `https://api.toolrouter.com/mcp` (streamable HTTP). No API key needed — the server provisions a free account on first connect and returns a claim link.
 
