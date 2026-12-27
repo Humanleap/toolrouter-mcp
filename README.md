@@ -3,6 +3,7 @@
 **Build one tool. Run it from an agent, a terminal or an HTTP client.**
 
 [![Provider kit tests](https://github.com/Humanleap/toolrouter-mcp/actions/workflows/provider-kit.yml/badge.svg)](https://github.com/Humanleap/toolrouter-mcp/actions/workflows/provider-kit.yml)
+[![Humanleap/toolrouter-mcp MCP server](https://glama.ai/mcp/servers/Humanleap/toolrouter-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Humanleap/toolrouter-mcp)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 This MIT repository has two entry points. The [provider kit](provider-kit) runs your own tools on your machine. The [MCP client](#connect-to-the-hosted-catalog) connects agents to the [hosted ToolRouter catalog](https://toolrouter.com/tools). Hosted discovery, billing and payouts are separate services.
